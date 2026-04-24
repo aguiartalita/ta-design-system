@@ -1,0 +1,72 @@
+.ta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+
+  // Sizes
+  &--sm {
+    padding: 0.125rem var(--space-2);
+    font-size: 0.6875rem; // 11px
+    letter-spacing: var(--tracking-wide);
+  }
+
+  &--md {
+    padding: 0.25rem var(--space-3);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  // Variants
+  &--neutral {
+    background: var(--color-surface-overlay);
+    color: var(--color-text-secondary);
+    .ta-badge__dot { background: var(--color-text-tertiary); }
+  }
+
+  &--primary {
+    background: var(--color-brand-primary-light);
+    color: var(--color-brand-primary-hover);
+    .ta-badge__dot { background: var(--color-brand-primary); }
+  }
+
+  &--success {
+    background: var(--color-success-light);
+    color: var(--color-success-text);
+    .ta-badge__dot { background: var(--color-success); }
+  }
+
+  &--warning {
+    background: var(--color-warning-light);
+    color: var(--color-warning-text);
+    .ta-badge__dot { background: var(--color-warning); }
+  }
+
+  &--error {
+    background: var(--color-error-light);
+    color: var(--color-error-text);
+    .ta-badge__dot { background: var(--color-error); }
+  }
+
+  &--info {
+    background: var(--color-info-light);
+    color: var(--color-info-text);
+    .ta-badge__dot { background: var(--color-info); }
+  }
+}
+
+.ta-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: ta-badge-pulse 2s ease infinite;
+}
+
+@keyframes ta-badge-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}

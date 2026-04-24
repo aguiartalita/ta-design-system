@@ -1,0 +1,40 @@
+<div
+  *ngIf="visible"
+  class="ta-alert"
+  [class]="'ta-alert--' + variant"
+  role="alert"
+  aria-live="polite"
+>
+  <!-- Ícone semântico -->
+  <span class="ta-alert__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path [attr.d]="iconPath"/>
+    </svg>
+  </span>
+
+  <!-- Conteúdo -->
+  <div class="ta-alert__body">
+    <p *ngIf="title" class="ta-alert__title">{{ title }}</p>
+    <div class="ta-alert__content">
+      <ng-content></ng-content>
+    </div>
+    <!-- Slot para ações opcionais (botões, links) -->
+    <div class="ta-alert__actions">
+      <ng-content select="[alertActions]"></ng-content>
+    </div>
+  </div>
+
+  <!-- Botão de dismiss -->
+  <button
+    *ngIf="dismissible"
+    class="ta-alert__dismiss"
+    type="button"
+    aria-label="Fechar alerta"
+    (click)="dismiss()"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+</div>

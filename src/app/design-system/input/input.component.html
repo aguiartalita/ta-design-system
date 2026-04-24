@@ -1,0 +1,76 @@
+<div
+  class="ta-input"
+  [class.ta-input--focused]="isFocused"
+  [class.ta-input--error]="hasError"
+  [class.ta-input--disabled]="disabled"
+>
+  <!-- Label -->
+  <label
+    *ngIf="label"
+    class="ta-input__label"
+    [for]="id"
+  >
+    {{ label }}
+    <span
+      *ngIf="required"
+      class="ta-input__required"
+      aria-hidden="true"
+    >*</span>
+  </label>
+
+  <!-- Input wrapper: contém o campo + ícones -->
+  <div class="ta-input__wrapper">
+    <input
+      class="ta-input__field"
+      [id]="id"
+      [type]="inputType"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [required]="required"
+      [value]="value"
+      [attr.aria-invalid]="hasError || null"
+      [attr.aria-describedby]="helperText || errorMessage ? helperOrErrorId : null"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+    />
+
+    <!-- Toggle password visibility -->
+    <button
+      *ngIf="type === 'password'"
+      class="ta-input__action"
+      type="button"
+      [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
+      (click)="togglePassword()"
+    >
+      <svg *ngIf="!showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <svg *ngIf="showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+        <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+        <line x1="1" y1="1" x2="23" y2="23"/>
+      </svg>
+    </button>
+
+    <!-- Error icon -->
+    <span *ngIf="hasError && type !== 'password'" class="ta-input__icon-error" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </span>
+  </div>
+
+  <!-- Helper text ou mensagem de erro -->
+  <p
+    *ngIf="errorMessage || helperText"
+    class="ta-input__helper"
+    [class.ta-input__helper--error]="hasError"
+    [id]="helperOrErrorId"
+    [attr.aria-live]="hasError ? 'polite' : null"
+  >
+    {{ errorMessage || helperText }}
+  </p>
+</div>

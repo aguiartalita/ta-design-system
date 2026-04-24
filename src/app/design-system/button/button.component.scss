@@ -1,0 +1,198 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// ButtonComponent styles
+//
+// Decisão de arquitetura:
+// BEM (Block__Element--Modifier) garante especificidade previsível e
+// facilita manutenção em equipe sem depender de !important.
+//
+// O host (.ta-btn) controla layout externo (display, width).
+// O elemento interno (.ta-btn__inner) controla a aparência visual.
+// Isso desacopla "onde o botão fica" de "como o botão parece".
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── HOST (o seletor :host mapeia ao ta-button no DOM)
+:host {
+  display: inline-flex;   // default: inline
+
+  // Modifier: full width
+  &.ta-btn--full {
+    display: flex;
+    width: 100%;
+
+    .ta-btn__inner {
+      width: 100%;
+    }
+  }
+}
+
+// ── INNER BUTTON (elemento nativo — recebe os estilos visuais)
+.ta-btn__inner {
+  // Reset
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+
+  // Layout
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  position: relative;
+  white-space: nowrap;
+  user-select: none;
+
+  // Transition
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-fast);
+
+  // Focus ring acessível
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  // Micro-interaction: active state
+  &:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  // Disabled state compartilhado
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// ── SIZES
+:host(.ta-btn--sm) .ta-btn__inner {
+  height: 2rem;         // 32px
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+}
+
+:host(.ta-btn--md) .ta-btn__inner {
+  height: 2.5rem;       // 40px
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+}
+
+:host(.ta-btn--lg) .ta-btn__inner {
+  height: 3rem;         // 48px
+  padding: 0 var(--space-6);
+  font-size: var(--text-md);
+  border-radius: var(--radius-lg);
+}
+
+// ── VARIANTS
+
+// Primary — ação principal da tela (1 por seção)
+:host(.ta-btn--primary) .ta-btn__inner {
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  border: 1.5px solid transparent;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-brand-primary-hover);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// Secondary — ação alternativa
+:host(.ta-btn--secondary) .ta-btn__inner {
+  background-color: var(--color-surface-overlay);
+  color: var(--color-text-primary);
+  border: 1.5px solid var(--color-border);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-border);
+    border-color: var(--color-text-tertiary);
+  }
+}
+
+// Ghost — ação de baixa ênfase
+:host(.ta-btn--ghost) .ta-btn__inner {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 1.5px solid transparent;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-surface-overlay);
+    color: var(--color-text-primary);
+  }
+}
+
+// Outline — mesma ênfase que secondary, estilo de borda de cor
+:host(.ta-btn--outline) .ta-btn__inner {
+  background-color: transparent;
+  color: var(--color-brand-primary);
+  border: 1.5px solid var(--color-brand-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-brand-primary-subtle);
+  }
+}
+
+// Danger — ação destrutiva
+:host(.ta-btn--danger) .ta-btn__inner {
+  background-color: var(--color-error);
+  color: var(--color-text-inverse);
+  border: 1.5px solid transparent;
+
+  &:focus-visible {
+    box-shadow: var(--shadow-focus-error);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-error-hover);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// ── LOADING STATE
+:host(.ta-btn--loading) .ta-btn__inner {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.ta-btn__spinner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ta-spinner-icon {
+  width: 1.1em;
+  height: 1.1em;
+  animation: ta-spin 0.75s linear infinite;
+}
+
+.ta-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: opacity var(--transition-fast);
+
+  &--hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// ── ANIMATION
+@keyframes ta-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

@@ -1,0 +1,381 @@
+<div class="showcase">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="showcase__sidebar">
+    <div class="sidebar__brand">
+      <span class="brand-logo">TA</span>
+      <div>
+        <div class="brand-name">Design System</div>
+        <div class="brand-version">v1.0.0</div>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="nav-section">
+        <div class="nav-category">Tokens</div>
+        <ng-container *ngFor="let item of navItems">
+          <button
+            *ngIf="item.category === 'tokens'"
+            class="nav-item"
+            [class.nav-item--active]="activeSection === item.id"
+            (click)="navigate(item.id)"
+          >{{ item.label }}</button>
+        </ng-container>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-category">Componentes</div>
+        <ng-container *ngFor="let item of navItems">
+          <button
+            *ngIf="item.category === 'components'"
+            class="nav-item"
+            [class.nav-item--active]="activeSection === item.id"
+            (click)="navigate(item.id)"
+          >{{ item.label }}</button>
+        </ng-container>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="showcase__main">
+
+    <!-- HEADER -->
+    <header class="showcase__header">
+      <h1 class="page-title">TA Design System</h1>
+      <p class="page-subtitle">
+        Biblioteca de componentes Angular com tokens, estados e documentação de decisões técnicas.
+      </p>
+      <div class="header-badges">
+        <span class="info-chip">Angular 12+</span>
+        <span class="info-chip">TypeScript</span>
+        <span class="info-chip">SCSS</span>
+        <span class="info-chip">WCAG 2.1 AA</span>
+        <span class="info-chip">ChangeDetection.OnPush</span>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════
+         TOKENS — CORES
+    ═══════════════════════════════════════ -->
+    <section id="tokens-colors" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Cores</h2>
+        <p class="section-desc">
+          Tokens semânticos. Cada cor tem um significado, não apenas um valor.
+          Usar <code>--color-error</code> ao invés de <code>#DC2626</code> garante que
+          uma mudança de paleta propaga para toda a UI automaticamente.
+        </p>
+      </div>
+
+      <div class="color-grid">
+        <div class="color-swatch" *ngFor="let token of colorTokens">
+          <div class="swatch-block" [style.background]="token.hex"></div>
+          <div class="swatch-info">
+            <code class="swatch-name">{{ token.name }}</code>
+            <span class="swatch-label">{{ token.label }}</span>
+            <span class="swatch-hex">{{ token.hex }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         TOKENS — TIPOGRAFIA
+    ═══════════════════════════════════════ -->
+    <section id="tokens-typography" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Tipografia</h2>
+        <p class="section-desc">
+          Escala tipográfica com razão 1.25 (Major Third). Pesos e tamanhos como tokens
+          garantem hierarquia consistente entre telas.
+        </p>
+      </div>
+
+      <div class="type-scale">
+        <div class="type-row" style="font-size: var(--text-4xl); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight);">
+          <span>Heading 1 — 36px Bold</span>
+          <code>--text-4xl + --weight-bold</code>
+        </div>
+        <div class="type-row" style="font-size: var(--text-3xl); font-weight: var(--weight-semibold);">
+          <span>Heading 2 — 30px Semibold</span>
+          <code>--text-3xl + --weight-semibold</code>
+        </div>
+        <div class="type-row" style="font-size: var(--text-xl); font-weight: var(--weight-semibold);">
+          <span>Heading 3 — 20px Semibold</span>
+          <code>--text-xl + --weight-semibold</code>
+        </div>
+        <div class="type-row" style="font-size: var(--text-md); font-weight: var(--weight-regular);">
+          <span>Body — 16px Regular</span>
+          <code>--text-md + --weight-regular</code>
+        </div>
+        <div class="type-row" style="font-size: var(--text-sm); color: var(--color-text-secondary);">
+          <span>Small / Label — 14px</span>
+          <code>--text-sm</code>
+        </div>
+        <div class="type-row" style="font-size: var(--text-xs); color: var(--color-text-tertiary);">
+          <span>Caption — 12px</span>
+          <code>--text-xs</code>
+        </div>
+        <div class="type-row" style="font-family: var(--font-mono); font-size: var(--text-sm);">
+          <span>Mono — código, tokens</span>
+          <code>--font-mono</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         TOKENS — ESPAÇAMENTO
+    ═══════════════════════════════════════ -->
+    <section id="tokens-spacing" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Espaçamento</h2>
+        <p class="section-desc">
+          Grid de 4px. Todos os valores são múltiplos de 4, garantindo
+          alinhamento visual sem ajustes manuais.
+        </p>
+      </div>
+
+      <div class="spacing-list">
+        <div class="spacing-row" *ngFor="let s of spacingTokens">
+          <code class="spacing-name">{{ s.name }}</code>
+          <div class="spacing-bar-wrap">
+            <div class="spacing-bar" [style.width]="s.value"></div>
+          </div>
+          <span class="spacing-value">{{ s.value }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         COMPONENTE — BUTTON
+    ═══════════════════════════════════════ -->
+    <section id="comp-button" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Button</h2>
+        <p class="section-desc">
+          <strong>Por que o host recebe as classes?</strong> Permite usar o componente como elemento
+          inline ou block sem wrapper extra. <strong>Por que ChangeDetection.OnPush?</strong>
+          Evita re-renders desnecessários — o componente só atualiza quando os @Inputs mudam.
+        </p>
+      </div>
+
+      <!-- Variants -->
+      <div class="doc-block">
+        <div class="doc-block__label">Variantes</div>
+        <div class="demo-row">
+          <ta-button variant="primary">Primary</ta-button>
+          <ta-button variant="secondary">Secondary</ta-button>
+          <ta-button variant="outline">Outline</ta-button>
+          <ta-button variant="ghost">Ghost</ta-button>
+          <ta-button variant="danger">Danger</ta-button>
+        </div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="doc-block">
+        <div class="doc-block__label">Tamanhos</div>
+        <div class="demo-row demo-row--center">
+          <ta-button size="sm">Small</ta-button>
+          <ta-button size="md">Medium</ta-button>
+          <ta-button size="lg">Large</ta-button>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div class="doc-block">
+        <div class="doc-block__label">Estado de carregamento</div>
+        <div class="demo-row">
+          <ta-button
+            variant="primary"
+            [loading]="isLoading"
+            (click)="simulateLoading()"
+          >
+            {{ isLoading ? 'Salvando…' : 'Clique para simular' }}
+          </ta-button>
+          <ta-button variant="secondary" [loading]="true">Secondary</ta-button>
+          <ta-button variant="danger" [loading]="true">Deletando…</ta-button>
+        </div>
+        <p class="demo-note">
+          Durante loading: cursor é <code>wait</code>, eventos desabilitados,
+          aria-busy="true" para screen readers.
+        </p>
+      </div>
+
+      <!-- Disabled -->
+      <div class="doc-block">
+        <div class="doc-block__label">Estado desabilitado</div>
+        <div class="demo-row">
+          <ta-button variant="primary" [disabled]="true">Primary</ta-button>
+          <ta-button variant="secondary" [disabled]="true">Secondary</ta-button>
+          <ta-button variant="outline" [disabled]="true">Outline</ta-button>
+          <ta-button variant="danger" [disabled]="true">Danger</ta-button>
+        </div>
+      </div>
+
+      <!-- Full width -->
+      <div class="doc-block">
+        <div class="doc-block__label">Full width</div>
+        <ta-button variant="primary" [fullWidth]="true">Continuar</ta-button>
+      </div>
+
+      <!-- API -->
+      <div class="api-table-wrap">
+        <table class="api-table">
+          <thead>
+            <tr>
+              <th>@Input</th>
+              <th>Tipo</th>
+              <th>Default</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>variant</td><td>ButtonVariant</td><td>'primary'</td><td>Estilo visual</td></tr>
+            <tr><td>size</td><td>ButtonSize</td><td>'md'</td><td>Tamanho</td></tr>
+            <tr><td>loading</td><td>boolean</td><td>false</td><td>Estado de carregamento</td></tr>
+            <tr><td>disabled</td><td>boolean</td><td>false</td><td>Estado desabilitado</td></tr>
+            <tr><td>fullWidth</td><td>boolean</td><td>false</td><td>Ocupa 100% da largura</td></tr>
+            <tr><td>type</td><td>string</td><td>'button'</td><td>Tipo HTML nativo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         COMPONENTE — INPUT
+    ═══════════════════════════════════════ -->
+    <section id="comp-input" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Input</h2>
+        <p class="section-desc">
+          Implementa <strong>ControlValueAccessor</strong> — integração nativa com
+          ReactiveFormsModule e FormsModule sem bindings extras.
+          O label e o helper text fazem parte do componente para garantir
+          que <code>aria-labelledby</code> e <code>aria-describedby</code> estejam sempre corretos.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+        <div class="doc-block">
+          <div class="doc-block__label">Default</div>
+          <ta-input
+            label="Nome completo"
+            placeholder="Ex.: Talita Aguiar"
+            helperText="Use seu nome como no documento."
+          />
+        </div>
+
+        <div class="doc-block">
+          <div class="doc-block__label">Com validação — toque no campo e saia</div>
+          <ta-input
+            label="E-mail corporativo"
+            type="email"
+            placeholder="nome@empresa.com"
+            [formControl]="emailControl"
+            [errorMessage]="emailError"
+          />
+        </div>
+
+        <div class="doc-block">
+          <div class="doc-block__label">Password com toggle</div>
+          <ta-input
+            label="Senha"
+            type="password"
+            placeholder="Mínimo 8 caracteres"
+            helperText="Use letras, números e símbolos."
+          />
+        </div>
+
+        <div class="doc-block">
+          <div class="doc-block__label">Disabled</div>
+          <ta-input
+            label="Matrícula"
+            [disabled]="true"
+            value="00123456"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         COMPONENTE — BADGE
+    ═══════════════════════════════════════ -->
+    <section id="comp-badge" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Badge</h2>
+        <p class="section-desc">
+          Componente informativo, nunca interativo. O ponto animado (<code>[dot]="true"</code>)
+          é para estados em tempo real: online, processando, ao vivo.
+        </p>
+      </div>
+
+      <div class="doc-block">
+        <div class="doc-block__label">Variantes</div>
+        <div class="demo-row demo-row--wrap">
+          <ta-badge variant="neutral">Neutro</ta-badge>
+          <ta-badge variant="primary">Primary</ta-badge>
+          <ta-badge variant="success">Ativo</ta-badge>
+          <ta-badge variant="warning">Em revisão</ta-badge>
+          <ta-badge variant="error">Bloqueado</ta-badge>
+          <ta-badge variant="info">Novo</ta-badge>
+        </div>
+      </div>
+
+      <div class="doc-block">
+        <div class="doc-block__label">Com dot (estado em tempo real)</div>
+        <div class="demo-row demo-row--wrap">
+          <ta-badge variant="success" [dot]="true">Online</ta-badge>
+          <ta-badge variant="warning" [dot]="true">Processando</ta-badge>
+          <ta-badge variant="error"   [dot]="true">Offline</ta-badge>
+          <ta-badge variant="info"    [dot]="true">Ao vivo</ta-badge>
+        </div>
+      </div>
+
+      <div class="doc-block">
+        <div class="doc-block__label">Tamanhos</div>
+        <div class="demo-row demo-row--center">
+          <ta-badge size="sm" variant="success">Small</ta-badge>
+          <ta-badge size="md" variant="success">Medium</ta-badge>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         COMPONENTE — ALERT
+    ═══════════════════════════════════════ -->
+    <section id="comp-alert" class="doc-section">
+      <div class="section-header">
+        <h2 class="section-title">Alert</h2>
+        <p class="section-desc">
+          <code>role="alert"</code> + <code>aria-live="polite"</code> garante que leitores
+          de tela anunciem o alerta quando ele aparece dinamicamente.
+          O slot <code>[alertActions]</code> permite botões sem acoplar lógica ao componente.
+        </p>
+      </div>
+
+      <div class="demo-stack">
+        <ta-alert variant="info" title="Informação">
+          Esta ação afetará todos os usuários do grupo selecionado.
+        </ta-alert>
+
+        <ta-alert variant="success" title="Enviado com sucesso" [dismissible]="true">
+          O documento foi enviado para aprovação e estará disponível em até 2 dias úteis.
+        </ta-alert>
+
+        <ta-alert variant="warning" title="Atenção">
+          Sua sessão expira em 5 minutos. Salve suas alterações.
+        </ta-alert>
+
+        <ta-alert variant="error" title="Falha ao processar">
+          Não foi possível concluir a operação. Verifique sua conexão e tente novamente.
+          <div alertActions>
+            <ta-button variant="outline" size="sm">Tentar novamente</ta-button>
+            <ta-button variant="ghost" size="sm">Cancelar</ta-button>
+          </div>
+        </ta-alert>
+      </div>
+    </section>
+
+  </main>
+</div>

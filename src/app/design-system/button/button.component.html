@@ -1,0 +1,38 @@
+<button
+  class="ta-btn__inner"
+  [type]="type"
+  [disabled]="disabled || loading"
+  [attr.aria-busy]="loading || null"
+  [attr.aria-label]="loading ? loadingLabel : null"
+>
+  <!-- Spinner: visível apenas durante loading -->
+  <span
+    class="ta-btn__spinner"
+    aria-hidden="true"
+    *ngIf="loading"
+  >
+    <svg
+      class="ta-spinner-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="12" cy="12" r="10"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-dasharray="31.416"
+        stroke-dashoffset="10"
+      />
+    </svg>
+  </span>
+
+  <!-- Content slot -->
+  <span
+    class="ta-btn__content"
+    [class.ta-btn__content--hidden]="loading"
+  >
+    <ng-content></ng-content>
+  </span>
+</button>

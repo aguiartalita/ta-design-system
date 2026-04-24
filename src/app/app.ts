@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { ShowcaseComponent } from './showcase/showcase.component';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.html',
-  standalone: false,
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [ShowcaseComponent],
+  template: `<app-showcase></app-showcase>`,
 })
-export class App {
-  protected readonly title = signal('ta-ds-base');
-}
+export class AppComponent {}
